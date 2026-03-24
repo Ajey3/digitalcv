@@ -1,0 +1,335 @@
+/* ================================
+   1. Root Variables & Reset
+   ================================ */
+:root {
+    --electric-pulse: #00F2FF;
+    --deep-space: #0d0d0f;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --text-main: #e6e6e6;
+    --transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box; /* Crucial: padding/border stays internal */
+}
+
+html {
+    scroll-behavior: smooth; /* Smooth anchor navigation */
+}
+
+body {
+    background-color: var(--deep-space);
+    color: var(--text-main);
+    font-family: "Inter", "Segoe UI", sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* ================================
+   2. Sticky Navigation & Progress
+   ================================ */
+.sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: rgba(13, 13, 15, 0.8);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(0, 242, 255, 0.1);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover { color: var(--electric-pulse); }
+
+.scroll-progress-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--electric-pulse);
+    width: 0%; /* Note: Needs JS to animate */
+    box-shadow: 0 0 10px var(--electric-pulse);
+}
+
+/* ================================
+   3. Main Layout & Glow Path
+   ================================ */
+.climb-path-container {
+    max-width: 900px;
+    margin: 60px auto;
+    padding-left: 50px;
+    border-left: 2px solid var(--electric-pulse);
+    position: relative;
+    box-shadow: -15px 0 30px -15px rgba(0, 242, 255, 0.2);
+}
+
+.main-header {
+    margin-bottom: 50px;
+}
+
+h1 {
+    font-size: 3rem;
+    color: var(--electric-pulse);
+    text-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
+    margin: 0;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.7;
+    letter-spacing: 2px;
+}
+
+/* ================================
+   4. Glassmorphism Cards & Glow Nodes
+   ================================ */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 60px; /* Collapsing margin logic */
+    position: relative;
+    transition: var(--transition);
+}
+
+.glass-card:hover {
+    transform: translateX(15px);
+    border-color: var(--electric-pulse);
+}
+
+/* The Glow Node on the path line */
+.glass-card::before {
+    content: "";
+    position: absolute;
+    left: -58px;
+    top: 45px;
+    width: 14px;
+    height: 14px;
+    background: var(--electric-pulse);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--electric-pulse);
+}
+
+h2 {
+    color: var(--electric-pulse);
+    margin-top: 0;
+    border-bottom: 1px solid rgba(0, 242, 255, 0.1);
+    padding-bottom: 10px;
+}
+
+/* ================================
+   5. Technical Skills Grid
+   ================================ */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+}
+
+.skills-grid li {
+    background: rgba(0, 242, 255, 0.05);
+    border: 1px solid rgba(0, 242, 255, 0.2);
+    padding: 10px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.skills-grid li:hover {
+    background: var(--electric-pulse);
+    color: black;
+    font-weight: bold;
+}
+
+/* ================================
+   6. Professional Form & Floating Labels
+   ================================ */
+.input-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.input-group input, .input-group textarea {
+    width: 100%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: white;
+    outline: none;
+}
+
+.input-group label {
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    color: rgba(255, 255, 255, 0.4);
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+/* Floating effect */
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label,
+.input-group textarea:focus + label,
+.input-group textarea:not(:placeholder-shown) + label {
+    top: -12px;
+    left: 10px;
+    font-size: 0.75rem;
+    color: var(--electric-pulse);
+    background: var(--deep-space);
+    padding: 0 8px;
+}
+
+.btn-primary {
+    background: var(--electric-pulse);
+    color: black;
+    border: none;
+    padding: 12px 30px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+}
+
+/* ================================
+   7. Responsive Table Setup
+   ================================ */
+@media (max-width: 700px) {
+    .climb-path-container { margin: 20px; padding-left: 30px; }
+    .glass-card::before { left: -38px; }
+    
+    table thead { display: none; }
+    table tr { display: block; border: 1px solid rgba(0, 242, 255, 0.1); margin-bottom: 15px; padding: 10px; border-radius: 10px; }
+    table td { display: flex; justify-content: space-between; padding: 8px 0; border: none; }
+    table td::before { content: attr(data-label); color: var(--electric-pulse); font-weight: bold; }
+}
+
+/* ================================
+   8. Animation
+   ================================ */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Project Grid Layout */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 2rem 0;
+}
+
+/* Glassmorphic Project Card */
+.project-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 243, 255, 0.15);
+}
+
+/* Technology Pills */
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.tag {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    background: rgba(0, 243, 255, 0.1);
+    color: #00f3ff;
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    border-radius: 20px;
+}
+
+/* Animated Details Toggle */
+.project-details summary {
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #00f3ff;
+    margin: 1rem 0;
+    list-style: none;
+    transition: 0.3s;
+}
+
+.project-details summary:hover {
+    text-shadow: 0 0 8px #00f3ff;
+}
+
+.project-details ul {
+    font-size: 0.85rem;
+    color: #ccc;
+    padding-left: 1.2rem;
+    line-height: 1.6;
+}
+
+/* Quick Action Buttons */
+.project-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.btn-glow {
+    background: #00f3ff;
+    color: #0a0a0a;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 0.9rem;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+}
+
+.btn-outline {
+    border: 1px solid #00f3ff;
+    color: #00f3ff;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.9rem;
+}

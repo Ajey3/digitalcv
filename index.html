@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emmanuel Brown — Digital CV</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="sticky-nav">
+        <div class="nav-logo">EB</div>
+        <ul class="nav-links">
+            <li><a href="#summary">Summary</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#tools">Tools</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="scroll-progress-container">
+            <div class="progress-bar" id="myBar"></div>
+        </div>
+    </nav>
+
+    <div class="climb-path-container">
+        
+        <header class="main-header">
+            <h1>Emmanuel Brown</h1>
+            <p class="subtitle">Software Engineer | Systems Architect</p>
+        </header>
+
+        <section class="glass-card reveal" id="summary">
+            <img src="profile.jpg" alt="Emmanuel Brown" class="profile-pic">
+            <h2>Professional Summary</h2>
+            <p>Systems-focused Software Engineer with a background in Computer Science and full-stack development. Specialized in architecting scalable, high-performance web applications using Python and JavaScript. Committed to clean code principles, rigorous testing, and leveraging modern CSS architectures to deliver exceptional user experiences.</p>
+            <div class="contact-brief">
+                <span>📧 emmanuel.brown@example.com</span>
+                <span>📞 (123) 456-7890</span>
+            </div>
+        </section>
+
+        <section class="glass-card reveal" id="education">
+            <h2>Education</h2>
+            <ul class="standard-list">
+                <li><strong>Springboard</strong> — Software Engineering Bootcamp (2026)</li>
+                <li><strong>University of New Mexico</strong> — Intro to Computer Science (2018)</li>
+            </ul>
+        </section>
+
+        <section class="glass-card reveal" id="skills">
+            <h2>Technical Skills</h2>
+            <ul class="skills-grid">
+                <li>Python</li>
+                <li>JavaScript</li>
+                <li>HTML/CSS</li>
+                <li>Git & GitHub</li>
+                <li>SQL (PostgreSQL)</li>
+                <li>MongoDB</li>
+                <li>Unit Testing</li>
+                <li>Selenium</li>
+            </ul>
+        </section>
+
+        <section class="glass-card reveal" id="tools">
+            <h2>Engineering Tools</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tool</th>
+                        <th>Description</th>
+                        <th>Proficiency</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-label="Tool">VS Code</td>
+                        <td data-label="Description">Extensible code editor for modern development.</td>
+                        <td data-label="Proficiency">Intermediate</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Tool">Slack</td>
+                        <td data-label="Description">Enterprise communication and workflow integration.</td>
+                        <td data-label="Proficiency">Expert</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Tool">Postman</td>
+                        <td data-label="Description">API development and automated testing suite.</td>
+                        <td data-label="Proficiency">Beginner</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Tool">GitHub</td>
+                        <td data-label="Description">Distributed version control and CI/CD pipelines.</td>
+                        <td data-label="Proficiency">Intermediate</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="projects">
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="project-grid">
+        <div class="project-card pulse-border">
+            <div class="project-content">
+                <div class="project-header">
+                    <h3>Digital Portfolio CV</h3>
+                    <div class="tech-tags">
+                        <span class="tag">HTML5</span>
+                        <span class="tag">CSS3</span>
+                        <span class="tag">Glassmorphism</span>
+                    </div>
+                </div>
+                
+                <p class="project-desc">A high-performance, JS-free interactive CV designed to showcase frontend mastery through pure CSS interactions.</p>
+                
+                <details class="project-details">
+                    <summary>Technical Deep Dive</summary>
+                    <ul>
+                        <li>Implemented "Electric Pulse" glow effects using CSS variables and keyframes.</li>
+                        <li>Utilized a "Checkbox Hack" for interactive UI elements without a single line of JavaScript.</li>
+                        <li>Optimized for sub-1s load times and 100/100 Lighthouse performance.</li>
+                    </ul>
+                </details>
+
+                <div class="project-links">
+                    <a href="#" class="btn-glow">Live Demo</a>
+                    <a href="#" class="btn-outline">View Code</a>
+                </div>
+            </div>
+        </div>
+        </div>
+</section>
+
+        <section class="glass-card reveal" id="contact">
+            <h2>Contact Me</h2>
+            <form>
+                <div class="input-group">
+                    <input type="text" id="fname" name="fname" placeholder=" " required>
+                    <label for="fname">First Name</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" id="Email" name="Email" placeholder=" " required>
+                    <label for="Email">Email</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="role" name="role" placeholder=" ">
+                    <label for="role">Role (e.g. AI Engineer)</label>
+                </div>
+
+                <div class="select-group">
+                    <label for="reason">Reason for Contact</label>
+                    <select name="reason" id="reason">
+                        <option value="job">Job Opportunity</option>
+                        <option value="collab">Collaboration</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="checkbox-section">
+                    <p>Preferred Contact Window:</p>
+                    <label><input type="checkbox" name="contact_date" value="morning"> Morning</label>
+                    <label><input type="checkbox" name="contact_date" value="afternoon"> Afternoon</label>
+                    <label><input type="checkbox" name="contact_date" value="evening"> Evening</label>
+                </div>
+
+                <div class="input-group">
+                    <textarea name="comments" id="comments" rows="4" placeholder=" " minlength="5"></textarea>
+                    <label for="comments">Comments</label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" class="btn-secondary">Reset</button>
+                    <button type="submit" class="btn-primary">Submit Application</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+</body>
+</html>
